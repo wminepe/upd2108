@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="google" content="notranslate">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>WMine | Осеннее обновление 2026</title>
+
+    <!-- Шрифты: Unbounded + Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #12100e;
+            --surface: rgba(30, 25, 20, 0.85);
+            --surface-2: rgba(45, 35, 25, 0.7);
+            --border: rgba(255, 140, 0, 0.6);
+            --text: #fff3e9;
+            --text-soft: #d6b89c;
+            --accent: #ff8c00;
+            --accent2: #ffb347;
+            --accent3: #e65c00;
+            --danger: #ff4d4d;
+            --warn: #ffcc00;
+            --ok: #6dff9e;
+            --shadow: 0 0 50px rgba(255, 120, 0, 0.25);
+            --glass: rgba(255, 140, 0, 0.1);
+            --gold: #ffd700;
+            --autumn: #d4440b;
+        }
+
+        body.light-theme {
+            --bg: #fff5ec;
+            --surface: rgba(255, 240, 230, 0.9);
+            --surface-2: rgba(255, 225, 200, 0.7);
+            --border: rgba(230, 92, 0, 0.5);
+            --text: #2a1a0e;
+            --text-soft: #6a4d35;
+            --accent: #e65c00;
+            --accent2: #ff8c00;
+            --accent3: #b34700;
+            --danger: #c92a2a;
+            --warn: #b38f00;
+            --ok: #1f8a4c;
+            --shadow: 0 0 30px rgba(230, 92, 0, 0.2);
+            --glass: rgba(255, 120, 0, 0.08);
+            --gold: #b8860b;
+            --autumn: #b34700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            line-height: 1.6;
+            transition: background 0.4s ease, color 0.4s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 140, 0, 0.12) 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(200, 80, 0, 0.15) 0%, transparent 40%),
+                linear-gradient(145deg, rgba(255,140,0,0.04) 0%, transparent 70%);
+            background-attachment: fixed;
+            cursor: default;
+        }
+
+        .leaves-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            top: -60px;
+            font-size: 24px;
+            opacity: 0.25;
+            animation: leafFall linear infinite;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: transform, opacity;
+        }
+
+        @keyframes leafFall {
+            0% {
+                transform: translateX(0) rotate(0deg) scale(1);
+                opacity: 0.25;
+            }
+            50% {
+                transform: translateX(35px) rotate(180deg) scale(1.05);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateX(-15px) rotate(360deg) scale(0.9);
+                opacity: 0;
+                top: 110vh;
+            }
+        }
+
+        .leaf:nth-child(1) { left: 8%; animation-duration: 18s; animation-delay: 0s; font-size: 26px; }
+        .leaf:nth-child(2) { left: 22%; animation-duration: 22s; animation-delay: 3s; font-size: 30px; }
+        .leaf:nth-child(3) { left: 38%; animation-duration: 20s; animation-delay: 5s; font-size: 24px; }
+        .leaf:nth-child(4) { left: 52%; animation-duration: 24s; animation-delay: 2s; font-size: 28px; }
+        .leaf:nth-child(5) { left: 68%; animation-duration: 19s; animation-delay: 7s; font-size: 22px; }
+        .leaf:nth-child(6) { left: 82%; animation-duration: 21s; animation-delay: 4s; font-size: 30px; }
+        .leaf:nth-child(7) { left: 15%; animation-duration: 25s; animation-delay: 9s; font-size: 20px; }
+        .leaf:nth-child(8) { left: 45%; animation-duration: 17s; animation-delay: 6s; font-size: 26px; }
+        .leaf:nth-child(9) { left: 75%; animation-duration: 23s; animation-delay: 8s; font-size: 24px; }
+        .leaf:nth-child(10) { left: 30%; animation-duration: 20s; animation-delay: 11s; font-size: 28px; }
+
+        body.light-theme .leaf { opacity: 0.12; }
+
+        .wrapper {
+            width: 100%;
+            max-width: 1100px;
+            backdrop-filter: blur(24px);
+            background: var(--surface);
+            border-radius: 3rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 2.5rem 2.8rem 3rem;
+            transition: background 0.4s, border 0.4s, box-shadow 0.4s;
+            margin: 1rem auto;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .wrapper::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 70%;
+            height: 200%;
+            background: linear-gradient(115deg, transparent, rgba(255,180,60,0.08), transparent);
+            transform: rotate(10deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-block h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 25px rgba(255, 140, 0, 0.5);
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+            pointer-events: none;
+        }
+
+        .title-block .date {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 400;
+            color: var(--text-soft);
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            border-left: 3px solid var(--accent);
+            padding-left: 0.8rem;
+            background: var(--glass);
+            border-radius: 0 1.5rem 1.5rem 0;
+            padding: 0.3rem 1rem;
+            display: inline-block;
+            pointer-events: none;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: center;
+            z-index: 2;
+        }
+
+        button {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            background: var(--glass);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+
+        button:hover {
+            background: var(--accent);
+            color: #1a1005;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 120, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(255, 120, 0, 0.3);
+        }
+
+        .main-title {
+            font-family: 'Unbounded', sans-serif;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+        .main-title::after {
+            content: '🍂';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+        }
+        .main-title .highlight {
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, rgba(255, 180, 60, 0.2), rgba(255, 106, 0, 0.08));
+            border: 2px solid var(--accent);
+            border-radius: 1.8rem;
+            padding: 20px 24px;
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.3);
+            animation: glowPulse 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+            pointer-events: none;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%, 100% { transform: translate(-30%, -30%); }
+            50% { transform: translate(30%, 30%); }
+        }
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(255, 140, 0, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.5); }
+        }
+        .promo-banner .promo-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-soft);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .promo-banner .promo-code {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+            margin: 6px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .promo-banner .promo-rewards {
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+        .promo-banner .promo-rewards span {
+            color: var(--gold);
+            font-weight: 800;
+        }
+        .promo-banner .promo-timer {
+            font-size: 0.75rem;
+            color: var(--danger);
+            font-weight: 700;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sub-header {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            margin-bottom: 22px;
+            line-height: 1.8;
+            padding: 16px 20px;
+            background: var(--glass);
+            border-radius: 1.5rem;
+            border: 1px dashed var(--border);
+            position: relative;
+            z-index: 2;
+        }
+        .sub-header .date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            padding: 3px 14px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 6px;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+        .sub-header a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .sub-header a:hover {
+            color: var(--accent2);
+        }
+
+        .update-section {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+        }
+        .update-section:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 140, 0, 0.25);
+            background: rgba(255, 140, 0, 0.06);
+        }
+        .update-section .section-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .update-section .section-title .emoji { font-size: 20px; }
+        .update-section .section-desc {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .update-section .section-desc code {
+            background: rgba(255, 140, 0, 0.1);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: 'Manrope', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .update-section .section-desc a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .update-section .section-desc a:hover {
+            color: var(--accent2);
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .item-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 12px 14px;
+            transition: all 0.3s;
+        }
+        .item-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        .item-card .item-name {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+        .item-card .item-desc {
+            font-size: 0.75rem;
+            color: var(--text-soft);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .small-updates {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent);
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        .small-updates .section-title {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .small-updates .section-title .emoji { font-size: 20px; }
+        .small-updates ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .small-updates ul li {
+            font-size: 0.85rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+            font-weight: 500;
+            padding-left: 20px;
+            position: relative;
+        }
+        .small-updates ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .small-updates ul li code {
+            background: rgba(255, 140, 0, 0.1);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: 'Manrope', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .small-updates ul li strong {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            z-index: 9998;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            font-family: 'Manrope', sans-serif;
+            backdrop-filter: blur(16px);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--border);
+            text-align: center;
+            color: var(--text-soft);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            font-family: 'Unbounded', sans-serif;
+            position: relative;
+            z-index: 2;
+        }
+        .footer-brand {
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, var(--accent2), var(--accent3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .footer-links {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 0.5rem; }
+            .wrapper {
+                padding: 1.2rem 0.75rem 1.5rem;
+                border-radius: 1.5rem;
+                margin: 0.5rem auto;
+            }
+            .title-block h1 {
+                font-size: 1.4rem;
+            }
+            .main-title {
+                font-size: 1.3rem;
+            }
+            .promo-banner .promo-code {
+                font-size: 1.4rem;
+            }
+            .update-section {
+                padding: 14px 14px;
+                border-radius: 1.2rem;
+            }
+            .update-section .section-title {
+                font-size: 0.85rem;
+            }
+            .update-section .section-desc {
+                font-size: 0.75rem;
+            }
+            .items-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .item-card .item-name {
+                font-size: 0.75rem;
+            }
+            .item-card .item-desc {
+                font-size: 0.65rem;
+            }
+            .small-updates {
+                padding: 14px 14px;
+                border-radius: 1.2rem;
+            }
+            .small-updates .section-title {
+                font-size: 0.85rem;
+            }
+            .small-updates ul li {
+                font-size: 0.75rem;
+            }
+            button {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.7rem;
+            }
+            .leaf { font-size: 16px !important; }
+        }
+
+        @media (max-width: 480px) {
+            .title-block h1 {
+                font-size: 1.1rem;
+            }
+            .main-title {
+                font-size: 1.1rem;
+            }
+            .promo-banner .promo-code {
+                font-size: 1.1rem;
+            }
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            .update-section .section-title .emoji {
+                font-size: 16px;
+            }
+            .leaf { font-size: 12px !important; }
+            .wrapper {
+                padding: 1rem 0.5rem 1.2rem;
+                border-radius: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="leaves-container" id="leavesContainer">
+        <span class="leaf">🍁</span>
+        <span class="leaf">🍂</span>
+        <span class="leaf">🍁</span>
+        <span class="leaf">🍂</span>
+        <span class="leaf">🍁</span>
+        <span class="leaf">🍂</span>
+        <span class="leaf">🍁</span>
+        <span class="leaf">🍂</span>
+        <span class="leaf">🍁</span>
+        <span class="leaf">🍂</span>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="title-block">
+                <h1>🍂 WMINE</h1>
+                <div class="date">📅 21 августа 2026</div>
+            </div>
+            <div class="controls">
+                <button onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i> Тема
+                </button>
+                <button onclick="window.open('https://t.me/wminepe', '_blank')">
+                    <i class="fab fa-telegram"></i> Telegram
+                </button>
+            </div>
+        </header>
+
+        <div class="main-title">
+            <span class="highlight">☔ Осеннее обновление 2026</span>
+        </div>
+
+        <div class="promo-banner">
+            <div class="promo-label">🎁 Промокод</div>
+            <div class="promo-code">/gift 2108</div>
+            <div class="promo-rewards">
+                💰 250 виников · 100.000 монет · <span>⭐ Привилегия Премиум</span>
+            </div>
+            <div class="promo-timer">
+                ⏰ Успейте активировать — только сутки!
+            </div>
+        </div>
+
+        <div class="sub-header">
+            🌟 Глобальное обновление и вайп уже на проекте!<br>
+            Произошла очистка карты и амнистия всех игроков.<br>
+            Успейте занять лучшие территории и развиться лучше всех!<br>
+            <span class="date">🍁 Вайп · Амнистия · Новые возможности</span>
+        </div>
+
+        <!-- ВАЖНЫЕ ОБНОВЛЕНИЯ -->
+        <div class="update-section" style="border-left-color: var(--gold);">
+            <div class="section-title">
+                <span class="emoji">🚀</span> Бусты скупщика
+            </div>
+            <div class="section-desc">
+                Добавлены бусты скупщика за виники — как для себя, так и для всех игроков.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--gold);">
+            <div class="section-title">
+                <span class="emoji">🍂</span> Осенний кейс
+            </div>
+            <div class="section-desc">
+                Добавлен новый осенний кейс с уникальными наградами.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--gold);">
+            <div class="section-title">
+                <span class="emoji">💰</span> Кейс с винниками
+            </div>
+            <div class="section-desc">
+                Добавлен кейс, из которого выпадают виники.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--accent);">
+            <div class="section-title">
+                <span class="emoji">⚔️</span> ПвП система
+            </div>
+            <div class="section-desc">
+                Обновлена ПвП система.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--accent);">
+            <div class="section-title">
+                <span class="emoji">📋</span> Меню сервера
+            </div>
+            <div class="section-desc">
+                Добавлено удобное меню сервера.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--accent);">
+            <div class="section-title">
+                <span class="emoji">🔮</span> Снятие зачарований
+            </div>
+            <div class="section-desc">
+                Добавлена возможность снимать зачарования с предмета.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--accent);">
+            <div class="section-title">
+                <span class="emoji">⚔️</span> Дуэли
+            </div>
+            <div class="section-desc">
+                Добавлены дуэли 1×1 и клановые дуэли.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--accent);">
+            <div class="section-title">
+                <span class="emoji">🔄</span> Авто-скупка
+            </div>
+            <div class="section-desc">
+                Добавлена авто-скупка — продавайте ресурсы автоматически.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--ok);">
+            <div class="section-title">
+                <span class="emoji">⚖️</span> Балансировка китов
+            </div>
+            <div class="section-desc">
+                Были сбалансированы киты — честная игра для всех.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--gold);">
+            <div class="section-title">
+                <span class="emoji">🏪</span> Донатный магазин (НПС)
+            </div>
+            <div class="section-desc">
+                Донатный магазин теперь отображается в виде НПС.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--accent);">
+            <div class="section-title">
+                <span class="emoji">👹</span> Призыв босса и авто-шахты
+            </div>
+            <div class="section-desc">
+                Добавлена возможность призывать босса и нужную авто-шахту за Виники.
+            </div>
+        </div>
+
+        <div class="update-section" style="border-left-color: var(--ok);">
+            <div class="section-title">
+                <span class="emoji">🛡️</span> Античит
+            </div>
+            <div class="section-desc">
+                Добавлен античит, который логирует хелперам.
+            </div>
+        </div>
+
+        <!-- ОБНОВЛЕНИЕ СТРАНИЦ -->
+        <div class="update-section" style="border-left-color: var(--ok);">
+            <div class="section-title">
+                <span class="emoji">🔄</span> Обновлены страницы
+            </div>
+            <div class="section-desc">
+                Мы обновили страницы с <a href="https://wminepe.github.io/rules/" target="_blank">правилами проекта</a> и <a href="https://wminepe.github.io/sets/" target="_blank">наборами в команду</a>. Ознакомьтесь с актуальной информацией!
+            </div>
+        </div>
+
+        <!-- СЕЗОННЫЕ ЦЕЛИ -->
+        <div class="update-section">
+            <div class="section-title">
+                <span class="emoji">🎯</span> Сезонные цели
+            </div>
+            <div class="section-desc">
+                15 миссий с наградами. Подробнее на сервере: <code>/season</code>
+            </div>
+        </div>
+
+        <!-- АЛХИМИЯ -->
+        <div class="update-section">
+            <div class="section-title">
+                <span class="emoji">⚗️</span> Алхимия
+            </div>
+            <div class="section-desc">
+                6 бесплатных рецептов, 10 платных зелий за виники, смешивание ингредиентов, объединение зелий. <code>/alchemy</code>
+            </div>
+        </div>
+
+        <!-- КОСМЕТИКА -->
+        <div class="update-section">
+            <div class="section-title">
+                <span class="emoji">💄</span> Косметика
+            </div>
+            <div class="section-desc">
+                Частицы вокруг игрока (10 видов), эффекты убийства (7 видов), эффекты смерти (7 видов). <code>/cosmetics</code>
+            </div>
+        </div>
+
+        <!-- ОХОТА ЗА ГОЛОВАМИ -->
+        <div class="update-section">
+            <div class="section-title">
+                <span class="emoji">☠️</span> Охота за головами
+            </div>
+            <div class="section-desc">
+                Объявление награды за игрока. Убийца получает награду автоматически. Топ разыскиваемых. Отмена с возвратом 80%. <code>/bounty</code>
+            </div>
+        </div>
+
+        <!-- КЛАНЫ -->
+        <div class="update-section">
+            <div class="section-title">
+                <span class="emoji">🛡</span> Кланы
+            </div>
+            <div class="section-desc">
+                Полностью переписаны и обновлены! Добавлены 3 новых топа, общий банк клана, клановые войны. Количество слотов увеличено с 30 до 50. <code>/clan</code>
+            </div>
+        </div>
+
+        <!-- НЕБОЛЬШИЕ ОБНОВЛЕНИЯ И ИСПРАВЛЕНИЯ -->
+        <div class="small-updates">
+            <div class="section-title">
+                <span class="emoji">💵</span> Небольшие обновления и исправления
+            </div>
+            <ul>
+                <li>Добавлены ежедневные награды — награды растут с каждым ежедневным заходом.</li>
+                <li>Добавлены лотерея и рулетка <code>/lottery</code>, <code>/roulette</code>. Джекпот с лотереи растёт с каждого билета — победитель забирает его весь. В рулетке точное попадание в число даёт <strong>×3</strong> к деньгам, ошибка на 1 число — <strong>×1.5</strong>.</li>
+                <li>Добавлен торговый автомат <code>/trade</code> — позволяет поторговаться с другими игроками, упрощённая система аукциона.</li>
+                <li>Добавлена статистика <code>/stats</code> и репутация игрока <code>/like</code>, <code>/dislike</code>.</li>
+                <li>Произведено исправление в бан-системе, масштабно изменены сообщения в наказаниях. Причина снятия наказаний теперь требуется везде.</li>
+                <li>Исправлены зарплаты игрокам.</li>
+                <li>Исправлены права привилегиям <strong>Тиктокер</strong> и <strong>Ютубер</strong>.</li>
+                <li>Исправлено множество багов и дюпов.</li>
+            </ul>
+        </div>
+
+        <!-- ДОНАТНЫЙ МАГАЗИН -->
+        <div class="update-section" style="border-left-color: var(--gold);">
+            <div class="section-title">
+                <span class="emoji">💎</span> Донатный магазин
+            </div>
+            <div class="section-desc">
+                Мощно обновили донатный магазин! Множество новых предметов, цены на старые понижены.
+            </div>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">🧛‍♂️ Кровавый меч</div>
+                    <div class="item-desc">+10 урона, вампиризм 10%</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">⚡️ Меч молний</div>
+                    <div class="item-desc">+14 урона, шанс ударить молнией</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">🔥 Огненный лук</div>
+                    <div class="item-desc">Стрелы поджигают</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">⛏ Кирка шахтёра</div>
+                    <div class="item-desc">Копает блоки радиусом 3×3</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">💪 Нагрудник титана</div>
+                    <div class="item-desc">+20 здоровья</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">😀 Ботинки пружины</div>
+                    <div class="item-desc">Прыжок выше</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">💪 Амулет силы</div>
+                    <div class="item-desc">+15% урона на 30 сек, КД 120 сек</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">🐲 Сердце дракона</div>
+                    <div class="item-desc">+10 HP на 5 минут (единоразово)</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">🤩 Граната</div>
+                    <div class="item-desc">Большой взрыв (НЕ ломает блоки)</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">🐈 Крюк-кошка</div>
+                    <div class="item-desc">Телепорт к блоку (единоразово)</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">🪂 Парашют</div>
+                    <div class="item-desc">Нет урона от падения (в инвентаре)</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">⛏ Кирка 3×3</div>
+                    <div class="item-desc">Копает область в радиусе 3×3</div>
+                </div>
+                <div class="item-card" style="border-color: var(--gold); background: rgba(255,215,0,0.05);">
+                    <div class="item-name">💎 Сердце мира</div>
+                    <div class="item-desc">Бессмертие на 15 сек <span style="color:var(--gold);">💎💎💎</span></div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <span class="footer-brand">🍂 WMine 2026</span>
+            <div class="footer-links">
+                <a href="https://t.me/wminepe" target="_blank"><i class="fab fa-telegram"></i> @wminepe</a>
+                <a href="#" onclick="showToast('🍂 Осеннее обновление уже на сервере!')"><i class="fas fa-leaf"></i> Осень 2026</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Тема
+        function toggleTheme() {
+            const b = document.body.classList.toggle('light-theme');
+            try {
+                localStorage.setItem('wmine-theme', b ? 'light' : 'dark');
+            } catch(e) {}
+            const btn = document.querySelector('.controls button:first-child');
+            if (btn) {
+                btn.innerHTML = b ? '<i class="fas fa-sun"></i> Тема' : '<i class="fas fa-moon"></i> Тема';
+            }
+        }
+
+        if (localStorage.getItem('wmine-theme') === 'light') {
+            document.body.classList.add('light-theme');
+            const btn = document.querySelector('.controls button:first-child');
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-sun"></i> Тема';
+            }
+        }
+
+        // Toast
+        let toastTimeout;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        setTimeout(() => {
+            showToast('🍂 Осеннее обновление уже на сервере!');
+        }, 600);
+    </script>
+</body>
+</html>
